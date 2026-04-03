@@ -1,0 +1,94 @@
+﻿@model IEnumerable<ElevateWorkForceJobPortal.Models.Job>
+@{
+    ViewData["Title"] = "Browse Jobs";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="p-4" style="background: #1a202c; border-radius: 16px;">
+                <h5 class="fw-bold text-white mb-3"><i class="fas fa-filter me-2"></i>Filters</h5>
+                <form method="get">
+                    <div class="mb-3">
+                        <label class="form-label text-white">Search</label>
+                        <input type="text" name="search" class="form-control" placeholder="Job title or location" value="@ViewBag.Search" style="background: #2d3748; color: white;" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill">
+                        <i class="fas fa-search me-2"></i>Search
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-white">All <span class="text-primary">Jobs</span></h2>
+                <span class="text-secondary">@Model.Count() jobs found</span>
+            </div>
+            
+            <div class="row g-4">
+                @foreach (var job in Model)
+                {
+                    <div class="col-12">
+                        <div class="p-4" style="background: #1a202c; border-radius: 16px;">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <div class="d-flex gap-2 mb-2">
+                                        <span class="badge" style="background: #6366f1;">@job.JobType</span>
+                                        @if (DateTime.Now.AddDays(7) > job.Deadline)
+                                        {
+                                            <span class="badge" style="background: #f59e0b;">Urgent</span>
+                                        }
+                                    </div>
+                                    <h4 class="fw-bold text-white mb-2">@job.Title</h4>
+                                    <div class="d-flex flex-wrap gap-3 mb-3 text-secondary">
+                                        <span><i class="fas fa-building me-1"></i> @job.Company?.CompanyName</span>
+                                        <span><i class="fas fa-map-marker-alt me-1"></i> @job.Location</span>
+                                        <span><i class="fas fa-calendar-alt me-1"></i> Posted: @job.PostedDate.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                    <p class="text-secondary mb-0">@(job.Description.Length > 150 ? job.Description.Substring(0, 150) + "..." : job.Description)</p>
+                                </div>
+                                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                    <div class="fw-bold text-primary mb-2 fs-5">@job.SalaryRange</div>
+                                    <a asp-controller="Job" asp-action="Details" asp-route-id="@job.JobId" class="btn btn-primary rounded-pill px-4">
+                                        View Details <i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            @if (ViewBag.TotalPages > 1)
+            {
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-link {
+        background-color: #2d3748;
+        border-color: #4a5568;
+        color: #cbd5e0;
+    }
+    .page-link:hover {
+        background-color: #6366f1;
+        color: white;
+    }
+    .page-item.active .page-link {
+        background-color: #6366f1;
+        border-color: #6366f1;
+    }
+</style>

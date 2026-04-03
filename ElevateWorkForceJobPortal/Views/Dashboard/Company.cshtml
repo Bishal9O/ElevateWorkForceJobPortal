@@ -1,0 +1,110 @@
+﻿@model IEnumerable<ElevateWorkForceJobPortal.Models.Job>
+@{
+    ViewData["Title"] = "Company Dashboard";
+    var company = ViewBag.Company as ElevateWorkForceJobPortal.Models.Company;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <!-- Company Info -->
+            <div class="p-4 mb-4" style="background: #1a202c; border-radius: 16px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="fw-bold text-white">Welcome, @company?.CompanyName</h2>
+                        <p class="text-secondary">Manage your job postings and review applications</p>
+                    </div>
+                    <a asp-controller="Job" asp-action="Create" class="btn btn-primary rounded-pill px-4">
+                        <i class="fas fa-plus-circle me-2"></i>Post New Job
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-briefcase fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@Model.Count()</h3>
+                        <p class="text-secondary">Total Jobs</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@Model.Sum(j => j.Applications?.Count ?? 0)</h3>
+                        <p class="text-secondary">Total Applications</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-clock fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@Model.Count(j => j.IsActive)</h3>
+                        <p class="text-secondary">Active Jobs</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-eye fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@Model.Sum(j => j.ViewsCount)</h3>
+                        <p class="text-secondary">Total Views</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Listings -->
+            <h3 class="fw-bold text-white mb-4">Your Job Postings</h3>
+            
+            @if (!Model.Any())
+            {
+                <div class="text-center p-5" style="background: #1a202c; border-radius: 16px;">
+                    <i class="fas fa-briefcase fa-4x text-secondary mb-3"></i>
+                    <h4 class="fw-bold text-white">No Jobs Posted Yet</h4>
+                    <p class="text-secondary">Start by posting your first job opening.</p>
+                    <a asp-controller="Job" asp-action="Create" class="btn btn-primary rounded-pill mt-2">
+                        <i class="fas fa-plus-circle me-2"></i>Post a Job
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var job in Model)
+                    {
+                        <div class="col-12">
+                            <div class="p-4" style="background: #1a202c; border-radius: 16px;">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h4 class="fw-bold text-white mb-2">@job.Title</h4>
+                                        <div class="d-flex flex-wrap gap-3 mb-2 text-secondary">
+                                            <span><i class="fas fa-map-marker-alt me-1"></i> @job.Location</span>
+                                            <span><i class="fas fa-dollar-sign me-1"></i> @job.SalaryRange</span>
+                                            <span><i class="fas fa-clock me-1"></i> @job.JobType</span>
+                                        </div>
+                                        <div class="d-flex gap-3 mt-2">
+                                            <span class="badge" style="background: @(job.IsActive ? "#10b981" : "#ef4444")">
+                                                @(job.IsActive ? "Active" : "Closed")
+                                            </span>
+                                            <span class="text-secondary">Applications: @(job.Applications?.Count ?? 0)</span>
+                                            <span class="text-secondary">Views: @job.ViewsCount</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                                        <div class="d-flex gap-2 justify-content-md-end">
+                                            <a asp-controller="Dashboard" asp-action="JobApplications" asp-route-id="@job.JobId" class="btn btn-primary rounded-pill px-3">
+                                                <i class="fas fa-users me-1"></i> View Applications
+                                            </a>
+                                            <a asp-controller="Job" asp-action="Edit" asp-route-id="@job.JobId" class="btn btn-outline-primary rounded-pill px-3">
+                                                <i class="fas fa-edit me-1"></i> Edit
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

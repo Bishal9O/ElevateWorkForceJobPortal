@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    .form-label {
+        color: #ffffff !important;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    .form-control, .form-select {
+        background-color: #2d3748 !important;
+        border: 1px solid #4a5568 !important;
+        color: #ffffff !important;
+    }
+    .form-control::placeholder {
+        color: #a0aec0 !important;
+    }
+    .form-select option {
+        background-color: #2d3748 !important;
+        color: #ffffff !important;
+    }
+    .text-secondary-custom {
+        color: #cbd5e0 !important;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="job-card p-4" style="background: #1a202c; border-radius: 16px;">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+                    <h2 class="fw-bold" style="color: #ffffff;">Create Account</h2>
+                    <p style="color: #cbd5e0;">Join Elevate Workforce and start your journey</p>
+                </div>
+                
+                @if (ViewData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@ViewData["Error"]</div>
+                }
+                
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input name="FullName" class="form-control" placeholder="Enter your full name" required />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="Email" type="email" class="form-control" placeholder="Enter your email" required />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Phone</label>
+                        <input name="Phone" class="form-control" placeholder="Enter your phone number" />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Register as</label>
+                        <select name="Role" class="form-select">
+                            <option value="JobSeeker">Job Seeker - Looking for opportunities</option>
+                            <option value="Company">Company - Hiring talent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Password</label>
+                        <input name="Password" type="password" class="form-control" placeholder="Enter your password" required />
+                        <small style="color: #a0aec0;">Passwords must be at least 6 characters</small>
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label class="form-label">Confirm Password</label>
+                        <input name="ConfirmPassword" type="password" class="form-control" placeholder="Confirm your password" required />
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill">
+                        <i class="fas fa-user-plus me-2"></i>Register
+                    </button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p style="color: #cbd5e0;">Already have an account? 
+                        <a asp-controller="Account" asp-action="Login" class="text-primary fw-bold">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

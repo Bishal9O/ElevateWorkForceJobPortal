@@ -1,0 +1,80 @@
+/* Form Labels - Make Them White/Bright */
+.form-label {
+    color: #f1f5f9 !important;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Form Controls - Input Fields */
+.form-control {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border: 1px solid #475569 !important;
+    color: #f1f5f9 !important;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+}
+
+    .form-control:focus {
+        background: #1e293b !important;
+        border-color: #6366f1 !important;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        color: #ffffff !important;
+    }
+
+    /* Placeholder Text */
+    .form-control::placeholder {
+        color: #94a3b8 !important;
+        opacity: 1;
+    }
+
+/* Select Dropdown */
+.form-select {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border: 1px solid #475569 !important;
+    color: #f1f5f9 !important;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+}
+
+    .form-select option {
+        background: #1e293b !important;
+        color: #f1f5f9 !important;
+    }
+
+/* Input Group Text (Icons) */
+.input-group-text {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border: 1px solid #475569 !important;
+    color: #94a3b8 !important;
+}
+
+/* Card Body Text */
+.card-body, .job-card p, .job-card label {
+    color: #f1f5f9;
+}
+
+/* Alert Messages */
+.alert {
+    border-radius: 12px;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #fecaca;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #a7f3d0;
+}
+
+/* Links */
+a.text-primary {
+    color: #818cf8 !important;
+}
+
+    a.text-primary:hover {
+        color: #a5b4fc !important;
+    }

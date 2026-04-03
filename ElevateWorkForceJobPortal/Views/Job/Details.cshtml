@@ -1,0 +1,98 @@
+﻿@model ElevateWorkForceJobPortal.Models.Job
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="p-4" style="background: #1a202c; border-radius: 16px;">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <span class="badge" style="background: #6366f1;">@Model.JobType</span>
+                        @if (DateTime.Now.AddDays(7) > Model.Deadline)
+                        {
+                            <span class="badge ms-2" style="background: #f59e0b;">Urgent</span>
+                        }
+                    </div>
+                    <small class="text-secondary">Posted: @Model.PostedDate.ToString("MMM dd, yyyy")</small>
+                </div>
+                
+                <h1 class="fw-bold text-white mb-3">@Model.Title</h1>
+                
+                <div class="d-flex flex-wrap gap-4 mb-4 pb-3" style="border-bottom: 1px solid #334155;">
+                    <div>
+                        <i class="fas fa-building text-primary me-2"></i>
+                        <span class="text-secondary">@Model.Company?.CompanyName</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                        <span class="text-secondary">@Model.Location</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-dollar-sign text-primary me-2"></i>
+                        <span class="text-secondary">@Model.SalaryRange</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-calendar-alt text-primary me-2"></i>
+                        <span class="text-secondary">Deadline: @Model.Deadline.ToString("MMM dd, yyyy")</span>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div class="mb-4">
+                    <h5 class="fw-bold text-white mb-3">Job Description</h5>
+                    <p class="text-secondary">@Model.Description</p>
+                </div>
+                
+                <!-- Requirements -->
+                @if (!string.IsNullOrEmpty(Model.Requirements))
+                {
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-white mb-3">Requirements</h5>
+                        <p class="text-secondary">@Model.Requirements</p>
+                    </div>
+                }
+                
+                <!-- Benefits -->
+                @if (!string.IsNullOrEmpty(Model.Benefits))
+                {
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-white mb-3">Benefits</h5>
+                        <p class="text-secondary">@Model.Benefits</p>
+                    </div>
+                }
+                
+                <!-- Experience Required -->
+                @if (!string.IsNullOrEmpty(Model.ExperienceRequired))
+                {
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-white mb-3">Experience Required</h5>
+                        <p class="text-secondary">@Model.ExperienceRequired</p>
+                    </div>
+                }
+                
+                <!-- Apply Button -->
+                <div class="text-center mt-4 pt-3" style="border-top: 1px solid #334155;">
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("JobSeeker"))
+                    {
+                        <a asp-controller="Application" asp-action="Apply" asp-route-jobId="@Model.JobId" class="btn btn-primary btn-lg px-5 rounded-pill">
+                            <i class="fas fa-paper-plane me-2"></i>Apply Now
+                        </a>
+                    }
+                    else if (!User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-5 rounded-pill">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
+                        </a>
+                    }
+                    else if (User.IsInRole("Company"))
+                    {
+                        <p class="text-secondary">You are logged in as a Company. Please switch to a Job Seeker account to apply.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

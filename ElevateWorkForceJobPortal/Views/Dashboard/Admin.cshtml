@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-4 mb-4" style="background: #1a202c; border-radius: 16px;">
+                <h2 class="fw-bold text-white">Admin Dashboard</h2>
+                <p class="text-secondary">System overview and management</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.TotalUsers</h3>
+                        <p class="text-secondary">Total Users</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-user-tie fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.TotalCompanies</h3>
+                        <p class="text-secondary">Companies</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-user-graduate fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.TotalJobSeekers</h3>
+                        <p class="text-secondary">Job Seekers</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-briefcase fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.TotalJobs</h3>
+                        <p class="text-secondary">Total Jobs</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-file-alt fa-2x text-primary mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.TotalApplications</h3>
+                        <p class="text-secondary">Applications</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.ActiveJobs</h3>
+                        <p class="text-secondary">Active Jobs</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 text-center" style="background: #1a202c; border-radius: 16px;">
+                        <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                        <h3 class="fw-bold text-white">@ViewBag.PendingApplications</h3>
+                        <p class="text-secondary">Pending Reviews</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a asp-action="ManageUsers" class="text-decoration-none">
+                        <div class="p-4 text-center" style="background: #1a202c; border-radius: 16px;">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold text-white">Manage Users</h5>
+                            <p class="text-secondary">View, activate or deactivate user accounts</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a asp-action="ManageJobs" class="text-decoration-none">
+                        <div class="p-4 text-center" style="background: #1a202c; border-radius: 16px;">
+                            <i class="fas fa-briefcase fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold text-white">Manage Jobs</h5>
+                            <p class="text-secondary">Review and moderate job listings</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a asp-action="SystemReports" class="text-decoration-none">
+                        <div class="p-4 text-center" style="background: #1a202c; border-radius: 16px;">
+                            <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold text-white">System Reports</h5>
+                            <p class="text-secondary">View analytics and reports</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

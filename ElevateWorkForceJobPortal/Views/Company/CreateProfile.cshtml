@@ -1,0 +1,68 @@
+﻿@model ElevateWorkForceJobPortal.Models.Company
+@{
+    ViewData["Title"] = "Complete Your Company Profile";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="p-4" style="background: #1a202c; border-radius: 16px;">
+                <div class="text-center mb-4">
+                    <i class="fas fa-building fa-3x text-primary mb-3"></i>
+                    <h2 class="fw-bold text-white">Complete Your Company Profile</h2>
+                    <p class="text-secondary">Tell job seekers about your company</p>
+                </div>
+                
+                <form asp-action="CreateProfile" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="CompanyName" class="form-label text-white fw-bold">Company Name</label>
+                        <input asp-for="CompanyName" class="form-control" placeholder="Enter your company name" style="background: #2d3748; color: white;" required />
+                        <span asp-validation-for="CompanyName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Address" class="form-label text-white fw-bold">Address</label>
+                        <input asp-for="Address" class="form-control" placeholder="Company address" style="background: #2d3748; color: white;" />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Website" class="form-label text-white fw-bold">Website</label>
+                        <input asp-for="Website" class="form-control" placeholder="https://www.yourcompany.com" style="background: #2d3748; color: white;" />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Industry" class="form-label text-white fw-bold">Industry</label>
+                        <input asp-for="Industry" class="form-control" placeholder="e.g., Information Technology, Finance, Healthcare" style="background: #2d3748; color: white;" />
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="CompanySize" class="form-label text-white fw-bold">Company Size</label>
+                        <select asp-for="CompanySize" class="form-select" style="background: #2d3748; color: white;">
+                            <option value="1-10">1-10 employees</option>
+                            <option value="11-50">11-50 employees</option>
+                            <option value="51-200">51-200 employees</option>
+                            <option value="201-500">201-500 employees</option>
+                            <option value="500+">500+ employees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label asp-for="Description" class="form-label text-white fw-bold">Company Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Tell job seekers about your company, mission, and culture..." style="background: #2d3748; color: white;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill">
+                        <i class="fas fa-save me-2"></i>Save Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
